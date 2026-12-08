@@ -185,8 +185,10 @@ gcloud sql instances create blog-db \
 ### 4.2 Record `blog-db`'s Public IP address
 
 ```bash
-export CLOUDSQL_IP=$(gcloud sql instances describe blog-db \
-  --format="value(ipAddresses[?type=='PRIMARY'].ipAddress)")
+export CLOUDSQL_IP=$(gcloud sql instances list \
+  --flatten="ipAddresses[]" \
+  --filter="name=blog-db AND ipAddresses.type=PRIMARY" \
+  --format="value(ipAddresses.ipAddress)")
 
 echo "Cloud SQL Public IP: $CLOUDSQL_IP"
 ```
