@@ -413,6 +413,18 @@ done
 
 ---
 
+## Terraform Equivalent (IaC)
+
+For the declarative Infrastructure as Code (IaC) version of this lab, see [`terraform/internal-network-load-balancer/`](terraform/internal-network-load-balancer/README.md):
+
+- [`versions.tf`](terraform/internal-network-load-balancer/versions.tf) — Terraform & `hashicorp/google` provider configuration
+- [`variables.tf`](terraform/internal-network-load-balancer/variables.tf) — Lab variables (`project_id`, `region`, `zone_1`, `zone_2`, `zone_3`)
+- [`main.tf`](terraform/internal-network-load-balancer/main.tf) — Firewall rules, Cloud Router/NAT, `utility-vm`, TCP health check, Regional Backend Service, static IP, and Internal Forwarding Rule
+- [`outputs.tf`](terraform/internal-network-load-balancer/outputs.tf) — Output IPs, zone, and resource IDs
+- [`terraform.tfvars.example`](terraform/internal-network-load-balancer/terraform.tfvars.example) — Sample lab variable values
+
+---
+
 ## Optional Cleanup
 
 If running outside a temporary Qwiklabs project and you want to tear down the created resources:

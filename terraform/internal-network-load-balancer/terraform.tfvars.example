@@ -1,0 +1,5 @@
+project_id = "qwiklabs-gcp-01-ae591af6260d"
+region     = "us-west1"
+zone_1     = "us-west1-b"
+zone_2     = "us-west1-c"
+zone_3     = "us-west1-a"

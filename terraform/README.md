@@ -1,0 +1,19 @@
+# Terraform Lab Equivalents
+
+This directory contains declarative **Terraform** (`hashicorp/google`) implementations corresponding to the **GUI & `gcloud` CLI** lab guides at the repository root.
+
+| Lab | Terraform Directory | GUI & CLI Guide |
+| :--- | :--- | :--- |
+| Configure an Internal Network Load Balancer | [`internal-network-load-balancer/`](internal-network-load-balancer/README.md) | [`internal-network-load-balancer-cli-lab.md`](../internal-network-load-balancer-cli-lab.md) |
+
+## General Workflow
+
+```bash
+cd terraform/<lab-directory>
+cp terraform.tfvars.example terraform.tfvars   # Set your active Project ID / region / zones
+terraform init
+terraform plan
+terraform apply
+```
+
+> **Note:** Never commit `.terraform/`, `terraform.tfstate*`, or `terraform.tfvars` (if it contains environment-specific state/secrets) to GitHub.
