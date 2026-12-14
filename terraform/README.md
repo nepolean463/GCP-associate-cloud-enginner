@@ -5,6 +5,7 @@ This directory contains declarative **Terraform** (`hashicorp/google`) implement
 | Lab | Terraform Directory | GUI & CLI Guide |
 | :--- | :--- | :--- |
 | Configure an Internal Network Load Balancer | [`internal-network-load-balancer/`](internal-network-load-balancer/README.md) | [`internal-network-load-balancer-cli-lab.md`](../internal-network-load-balancer-cli-lab.md) |
+| Automating Infrastructure Deployment (CBL036) | [`automating-infrastructure-terraform-cbl036/`](automating-infrastructure-terraform-cbl036/README.md) | [`automating-infrastructure-terraform-cbl036-cli-lab.md`](../automating-infrastructure-terraform-cbl036-cli-lab.md) |
 
 ## General Workflow
 
