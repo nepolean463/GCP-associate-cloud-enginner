@@ -301,6 +301,45 @@ gcloud compute ssh mynet-vm-1 --zone="$ZONE_1" --command="ping -c 3 $VM2_IP"
 
 ---
 
+## Industry Standards & Production Best Practices (Zones, Images & Networking)
+
+The lab files in [`terraform/automating-infrastructure-terraform-cbl036/`](terraform/automating-infrastructure-terraform-cbl036/README.md) are intentionally minimal for Qwiklabs. In production GCP + Terraform codebases, follow these standards (implemented in [`terraform/automating-infrastructure-terraform-cbl036-production/`](terraform/automating-infrastructure-terraform-cbl036-production/README.md)):
+
+### 1. OS Image Names (`data "google_compute_image"`)
+- **Use `project` + `family` via a `data` source** rather than hardcoding a dated image name inside a child module:
+  ```hcl
+  data "google_compute_image" "os" {
+    project = var.image_project # e.g., "debian-cloud" or your golden-image project
+    family  = var.image_family  # e.g., "debian-12" or "my-app-golden"
+  }
+  ```
+- **Standalone VMs vs. MIGs:**
+  - On **long-lived standalone VMs**, an image family resolves to newer OS patch builds over time, which can trigger VM replacement on future `terraform apply` runs. Add `lifecycle { ignore_changes = [boot_disk[0].initialize_params[0].image] }` or pin a specific immutable image name.
+  - On **Managed Instance Groups (MIGs)**, bake **golden images** with **Packer** in a central image project and roll updates out through `instance_template` + `create_before_destroy`.
+
+### 2. Regions & Zones (`data "google_compute_zones"`)
+- **Never hardcode zones inside reusable modules**—accept `zone` / `region` as variables from environment configs (`dev.tfvars`, `prod.tfvars`).
+- **Discover healthy zones dynamically** rather than assuming `-a` or `-b` exists in every region (for example, `us-east1` has `b`, `c`, `d` and no `us-east1-a`):
+  ```hcl
+  data "google_compute_zones" "available" {
+    region = var.region
+    status = "UP"
+  }
+
+  # Single VM:
+  zone = data.google_compute_zones.available.names[0]
+
+  # Multi-zone spread across N VMs:
+  zone = data.google_compute_zones.available.names[count.index % length(data.google_compute_zones.available.names)]
+  ```
+- **Prefer Regional MIGs** (`google_compute_region_instance_group_manager`) over single-zone VMs for high availability.
+
+### 3. Custom-Mode VPCs & Least-Privilege Access
+- **Disable auto-mode in production (`auto_create_subnetworks = false`):** Auto-mode subnets share fixed `10.128.0.0/9` ranges across projects, which causes IP collisions during VPC peering or Cloud VPN. Create custom subnets with explicit CIDRs (`subnetwork = ...`).
+- **Private-only VMs + IAP SSH:** Omit `access_config {}` when public IPs are not required and restrict SSH firewall rules to Cloud IAP (`35.235.240.0/20`) instead of `0.0.0.0/0`.
+
+---
+
 ## Optional Cleanup
 
 If using Terraform:
