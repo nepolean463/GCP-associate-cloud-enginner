@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>People Directory — Persistent Container App</title>
+  <style>
+    :root {
+      --blue: #1a73e8;
+      --blue-dark: #1557b0;
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --border: #dadce0;
+      --text: #202124;
+      --muted: #5f6368;
+      --danger: #c5221f;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+    .container {
+      max-width: 1080px;
+      margin: 28px auto;
+      padding: 0 18px;
+    }
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .header h1 { margin: 0; font-size: 24px; }
+    .meta {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 12px;
+    }
+    .badge {
+      background: #e8f0fe;
+      color: var(--blue);
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    }
+    .card h2 { margin: 0 0 14px; font-size: 17px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+    }
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    input, select {
+      width: 100%;
+      padding: 9px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 14px;
+    }
+    .actions {
+      margin-top: 14px;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+    .btn {
+      border: none;
+      border-radius: 8px;
+      padding: 9px 16px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .btn-primary { background: var(--blue); color: #fff; }
+    .btn-primary:hover { background: var(--blue-dark); }
+    .btn-secondary { background: #eef1f5; color: var(--text); }
+    .btn-danger { background: #fce8e6; color: var(--danger); padding: 6px 10px; font-size: 12px; }
+    .btn-edit { background: #e8f0fe; color: var(--blue); padding: 6px 10px; font-size: 12px; }
+    .alert {
+      background: #fce8e6;
+      color: var(--danger);
+      border: 1px solid #f5c6cb;
+      padding: 10px 14px;
+      border-radius: 8px;
+      margin-bottom: 16px;
+      font-size: 14px;
+    }
+    .search-bar {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 8px;
+      border-bottom: 1px solid #eee;
+      vertical-align: top;
+    }
+    th { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0.03em; }
+    .row-actions { display: flex; gap: 6px; }
+    .empty { color: var(--muted); text-align: center; padding: 24px 0; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>People Directory</h1>
+      <div class="meta">
+        <span class="badge">Pod / Host: {{ pod_name }}</span>
+        <span class="badge">DB: {{ db_backend }}</span>
+      </div>
+    </div>
+
+    {% if error %}
+      <div class="alert">{{ error }}</div>
+    {% endif %}
+
+    <div class="card">
+      <h2>{{ "Edit Person #" ~ edit_person.id if edit_person else "Add Person" }}</h2>
+      <form method="post" action="{{ url_for('update_person_form', person_id=edit_person.id) if edit_person else url_for('create_person_form') }}">
+        <div class="grid">
+          <div>
+            <label for="full_name">Full Name *</label>
+            <input id="full_name" name="full_name" required value="{{ edit_person.full_name if edit_person else '' }}" placeholder="Jane Doe">
+          </div>
+          <div>
+            <label for="email">Email *</label>
+            <input id="email" name="email" type="email" required value="{{ edit_person.email if edit_person else '' }}" placeholder="jane@example.com">
+          </div>
+          <div>
+            <label for="age">Age</label>
+            <input id="age" name="age" type="number" min="0" max="150" value="{{ edit_person.age if edit_person and edit_person.age is not none else '' }}" placeholder="30">
+          </div>
+          <div>
+            <label for="education">Education</label>
+            <input id="education" name="education" value="{{ edit_person.education if edit_person else '' }}" placeholder="B.Sc. Computer Science">
+          </div>
+        </div>
+        <div style="margin-top: 12px;">
+          <label for="address">Address</label>
+          <input id="address" name="address" value="{{ edit_person.address if edit_person else '' }}" placeholder="123 Cloud Way, Austin, TX">
+        </div>
+        <div class="actions">
+          <button class="btn btn-primary" type="submit">{{ "Save Changes" if edit_person else "Add Person" }}</button>
+          {% if edit_person %}
+            <a class="btn btn-secondary" href="{{ url_for('index') }}">Cancel</a>
+          {% endif %}
+        </div>
+      </form>
+    </div>
+
+    <div class="card">
+      <h2>Directory ({{ people|length }})</h2>
+      <form class="search-bar" method="get" action="{{ url_for('index') }}">
+        <input name="q" value="{{ query }}" placeholder="Search by name, email, education, or address...">
+        <button class="btn btn-secondary" type="submit">Search</button>
+        {% if query %}
+          <a class="btn btn-secondary" href="{{ url_for('index') }}">Clear</a>
+        {% endif %}
+      </form>
+
+      {% if people %}
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Age</th>
+              <th>Education</th>
+              <th>Address</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for p in people %}
+              <tr>
+                <td>{{ p.id }}</td>
+                <td><strong>{{ p.full_name }}</strong></td>
+                <td>{{ p.email }}</td>
+                <td>{{ p.age if p.age is not none else "-" }}</td>
+                <td>{{ p.education or "-" }}</td>
+                <td>{{ p.address or "-" }}</td>
+                <td>
+                  <div class="row-actions">
+                    <a class="btn btn-edit" href="{{ url_for('index', edit=p.id) }}">Edit</a>
+                    <form method="post" action="{{ url_for('delete_person_form', person_id=p.id) }}" onsubmit="return confirm('Delete {{ p.full_name }}?');">
+                      <button class="btn btn-danger" type="submit">Delete</button>
+                    </form>
+                  </div>
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      {% else %}
+        <div class="empty">No records found. Add someone above to test database persistence!</div>
+      {% endif %}
+    </div>
+  </div>
+</body>
+</html>

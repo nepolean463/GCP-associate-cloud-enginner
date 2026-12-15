@@ -1,0 +1,61 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: people-web
+  labels:
+    app: people-web
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: people-web
+  template:
+    metadata:
+      labels:
+        app: people-web
+    spec:
+      # Uncomment if pulling from a private GHCR package:
+      # imagePullSecrets:
+      #   - name: ghcr-regcred
+      containers:
+        - name: web
+          image: ghcr.io/nepolean463/gcp-associate-cloud-enginner/people-directory:1.0
+          ports:
+            - containerPort: 8080
+          env:
+            - name: DATABASE_URL
+              valueFrom:
+                secretKeyRef:
+                  name: people-db-secret
+                  key: DATABASE_URL
+          resources:
+            requests:
+              cpu: 250m
+              memory: 256Mi
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: 8080
+            initialDelaySeconds: 5
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: 8080
+            initialDelaySeconds: 15
+            periodSeconds: 10
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: people-web
+  labels:
+    app: people-web
+spec:
+  type: LoadBalancer
+  selector:
+    app: people-web
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 8080
