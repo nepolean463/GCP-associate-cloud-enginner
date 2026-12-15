@@ -5,6 +5,7 @@ This directory organizes all **GKE** labs and reference guides under `/home/nepo
 | Exercise | Lab Guide (GUI, CLI, YAML, Diagram) | Terraform |
 | :--- | :--- | :--- |
 | Deploying GKE Autopilot Clusters | [`deploying-gke-autopilot-clusters/`](deploying-gke-autopilot-clusters/README.md) | [`deploying-gke-autopilot-clusters/terraform/`](deploying-gke-autopilot-clusters/terraform/README.md) |
+| Running a Containerized App on GKE (GSP015) | [`running-containerized-app-gsp015/`](running-containerized-app-gsp015/README.md) | [`running-containerized-app-gsp015/terraform/`](running-containerized-app-gsp015/terraform/README.md) |
 
 ## Structure Convention for GKE Labs
 

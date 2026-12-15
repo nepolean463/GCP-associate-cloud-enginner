@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: hello-app
+  namespace: default
+  labels:
+    app: hello-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: hello-app
+  template:
+    metadata:
+      labels:
+        app: hello-app
+    spec:
+      # Remove imagePullSecrets if your GitHub package visibility is Public
+      imagePullSecrets:
+        - name: ghcr-regcred
+      containers:
+        - name: hello-app
+          image: ghcr.io/nepolean463/gcp-associate-cloud-enginner/hello-app:1.0
+          ports:
+            - containerPort: 8080

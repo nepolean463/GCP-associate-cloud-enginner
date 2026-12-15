@@ -9,6 +9,7 @@ This directory contains declarative **Terraform** (`hashicorp/google`) implement
 | Automating Infrastructure Deployment (CBL036 — Production Best Practice) | [`automating-infrastructure-terraform-cbl036-production/`](automating-infrastructure-terraform-cbl036-production/README.md) | [`automating-infrastructure-terraform-cbl036-cli-lab.md`](../automating-infrastructure-terraform-cbl036-cli-lab.md#industry-standards--production-best-practices-zones-images--networking) |
 | Working with Cloud Build (CBL139) | [`working-with-cloud-build-cbl139/`](working-with-cloud-build-cbl139/README.md) | [`working-with-cloud-build-cbl139-cli-lab.md`](../working-with-cloud-build-cbl139-cli-lab.md) |
 | Deploying GKE Autopilot Clusters | [`../gke/deploying-gke-autopilot-clusters/terraform/`](../gke/deploying-gke-autopilot-clusters/terraform/README.md) | [`../gke/deploying-gke-autopilot-clusters/`](../gke/deploying-gke-autopilot-clusters/README.md) |
+| Running a Containerized App on GKE (GSP015) | [`../gke/running-containerized-app-gsp015/terraform/`](../gke/running-containerized-app-gsp015/terraform/README.md) | [`../gke/running-containerized-app-gsp015/`](../gke/running-containerized-app-gsp015/README.md) |
 
 ## General Workflow
 

@@ -1,0 +1,8 @@
+project_id          = "YOUR_PROJECT_ID"
+zone                = "us-central1-a"
+cluster_name        = "hello-world"
+deletion_protection = false
+
+# Optional: pull from GitHub Container Registry instead of gcr.io
+# image                  = "ghcr.io/nepolean463/gcp-associate-cloud-enginner/hello-app:1.0"
+# image_pull_secret_name = "ghcr-regcred" # Only needed if GitHub package is private
