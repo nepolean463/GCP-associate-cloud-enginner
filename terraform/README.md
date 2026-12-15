@@ -7,6 +7,7 @@ This directory contains declarative **Terraform** (`hashicorp/google`) implement
 | Configure an Internal Network Load Balancer | [`internal-network-load-balancer/`](internal-network-load-balancer/README.md) | [`internal-network-load-balancer-cli-lab.md`](../internal-network-load-balancer-cli-lab.md) |
 | Automating Infrastructure Deployment (CBL036 — Lab Exact) | [`automating-infrastructure-terraform-cbl036/`](automating-infrastructure-terraform-cbl036/README.md) | [`automating-infrastructure-terraform-cbl036-cli-lab.md`](../automating-infrastructure-terraform-cbl036-cli-lab.md) |
 | Automating Infrastructure Deployment (CBL036 — Production Best Practice) | [`automating-infrastructure-terraform-cbl036-production/`](automating-infrastructure-terraform-cbl036-production/README.md) | [`automating-infrastructure-terraform-cbl036-cli-lab.md`](../automating-infrastructure-terraform-cbl036-cli-lab.md#industry-standards--production-best-practices-zones-images--networking) |
+| Working with Cloud Build (CBL139) | [`working-with-cloud-build-cbl139/`](working-with-cloud-build-cbl139/README.md) | [`working-with-cloud-build-cbl139-cli-lab.md`](../working-with-cloud-build-cbl139-cli-lab.md) |
 
 ## General Workflow
 
