@@ -1,0 +1,19 @@
+# Google Kubernetes Engine (GKE) Exercises
+
+This directory organizes all **GKE** labs and reference guides under `/home/nepo/gcp-ace/gke/`, with **Cloud Console (GUI)**, **`gcloud` + `kubectl` CLI**, Kubernetes **YAML manifests**, and **Terraform** equivalents.
+
+| Exercise | Lab Guide (GUI, CLI, YAML, Diagram) | Terraform |
+| :--- | :--- | :--- |
+| Deploying GKE Autopilot Clusters | [`deploying-gke-autopilot-clusters/`](deploying-gke-autopilot-clusters/README.md) | [`deploying-gke-autopilot-clusters/terraform/`](deploying-gke-autopilot-clusters/terraform/README.md) |
+
+## Structure Convention for GKE Labs
+
+```text
+gke/
+├── .gitignore
+├── README.md
+└── <exercise-slug>/
+    ├── README.md          # Diagram + GUI + gcloud/kubectl + Terraform walkthrough
+    ├── manifests/         # Kubernetes YAML manifests
+    └── terraform/         # Declarative Terraform (GKE cluster + k8s resources)
+```
