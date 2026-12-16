@@ -10,6 +10,7 @@ This directory contains declarative **Terraform** (`hashicorp/google`) implement
 | Working with Cloud Build (CBL139) | [`working-with-cloud-build-cbl139/`](working-with-cloud-build-cbl139/README.md) | [`working-with-cloud-build-cbl139-cli-lab.md`](../working-with-cloud-build-cbl139-cli-lab.md) |
 | Deploying GKE Autopilot Clusters | [`../gke/deploying-gke-autopilot-clusters/terraform/`](../gke/deploying-gke-autopilot-clusters/terraform/README.md) | [`../gke/deploying-gke-autopilot-clusters/`](../gke/deploying-gke-autopilot-clusters/README.md) |
 | Running a Containerized App on GKE (GSP015) | [`../gke/running-containerized-app-gsp015/terraform/`](../gke/running-containerized-app-gsp015/terraform/README.md) | [`../gke/running-containerized-app-gsp015/`](../gke/running-containerized-app-gsp015/README.md) |
+| Deploying GKE Autopilot Clusters from Cloud Shell | [`../gke/deploying-gke-autopilot-clusters-cloud-shell/terraform/`](../gke/deploying-gke-autopilot-clusters-cloud-shell/terraform/README.md) | [`../gke/deploying-gke-autopilot-clusters-cloud-shell/`](../gke/deploying-gke-autopilot-clusters-cloud-shell/README.md) |
 
 ## General Workflow
 

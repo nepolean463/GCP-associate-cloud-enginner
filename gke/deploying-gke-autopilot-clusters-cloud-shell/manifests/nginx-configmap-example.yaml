@@ -1,0 +1,31 @@
+# Production-safe alternative to `kubectl cp` / `kubectl exec`:
+# Store test.html in a ConfigMap and mount it into the nginx container so it survives Pod restarts.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: nginx-test-html
+data:
+  test.html: |
+    <header><title>This is title</title></header>
+    Hello world
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: new-nginx-configmap
+  labels:
+    name: new-nginx-configmap
+spec:
+  containers:
+    - name: new-nginx
+      image: nginx
+      ports:
+        - containerPort: 80
+      volumeMounts:
+        - name: html-content
+          mountPath: /usr/share/nginx/html/test.html
+          subPath: test.html
+  volumes:
+    - name: html-content
+      configMap:
+        name: nginx-test-html
