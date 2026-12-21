@@ -1,0 +1,6 @@
+monitoring_project_id = "qwiklabs-gcp-monitoring-id"
+worker_1_project_id   = "qwiklabs-gcp-worker-1-id"
+worker_2_project_id   = "qwiklabs-gcp-worker-2-id"
+region                = "us-central1"
+zone                  = "us-central1-a"
+alert_email           = ""
